@@ -6,7 +6,7 @@ int main() {
   std::cout << std::unitbuf;
   std::cerr << std::unitbuf;
 
-   std::cout << "$ ";
+   std::cout << "$ ";//prompt
 
   std::string input;
   std::getline(std::cin, input);
