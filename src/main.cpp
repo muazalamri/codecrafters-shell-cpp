@@ -10,7 +10,7 @@ int main() {
     std::string input;
     bool iner;
     print_prompt();
-    std::string built_in[]={"exit","echo"};
+    std::string built_in[]={"exit","echo","type"};
     while (true) {
         if (!std::getline(std::cin, input)) {
             break;
