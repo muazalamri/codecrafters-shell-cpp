@@ -16,16 +16,18 @@ int main() {
             break;
         }
 
-        if (input.substr(0,3)=="echo"){
-        std::cout << input.substr(5,input.size()-1) << std::endl;
+        if (input.substr(0,4)=="echo"){
+        std::cout << input.substr(5) << std::endl;
         }
 
 
-        if ((input == "exit")||(input=="exit 0")) {
+        else if ((input == "exit")||(input=="exit 0")) {
             break;
         }
 
-        std::cout << input << ": command not found\n";
+        else{
+            std::cout << input << ": command not found\n";
+        }
 
         print_prompt();
     }
