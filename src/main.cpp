@@ -20,6 +20,10 @@ int main() {
             break;
         }
 
+        if (input.substr(0,3)=="echo"){
+        std::cout << input.substr(5,input.size()-1) << std::endl;
+        }
+
         std::cout << input << ": command not found\n";
 
         print_prompt();
