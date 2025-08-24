@@ -17,7 +17,7 @@ int main() {
         }
 
         if (input.substr(0,3)=="echo"){
-        std::cout << input.substr(5,input.size()-1) << std:>
+        std::cout << input.substr(5,input.size()-1) << std::endl;
         }
 
 
