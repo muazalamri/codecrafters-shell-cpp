@@ -81,7 +81,7 @@ int main() {
                 argy=input;
                 while (argy.find(" ")!=std::string::npos){
                     args.push_back(argy.substr(0,argy.find(" ")));
-                    argy=agry.substr(argy.find(" ")+1);
+                    argy=argy.substr(argy.find(" ")+1);
                 }
                 args.push_back(argy.substr(0,argy.find(" ")));
                 std::cout << "Program was passed " << args.size() << " args (including program name)." << std::endl;
@@ -92,7 +92,7 @@ int main() {
                     if (index==1){std::cout<<  " (program name)";}
                     std::cout << ": " << b <<  std::endl;
                 }
-                system("./"+)
+                system(("./"+input).c_str());
             }
             else{std::cout << input << ": command not found\n";}
         }
