@@ -55,7 +55,7 @@ int main() {
                if (!iner){
                    ex_dir=search(input.substr(5));
                    if (ex_dir.size()>0){
-                        std::cout << input.substr(5) << " : is " << ex_dir << std::endl;
+                        std::cout << input.substr(5) << " is " << ex_dir << std::endl;
                         iner=true;
                    }
                }
