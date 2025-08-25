@@ -83,8 +83,8 @@ int main() {
                 std::cout << "Program was passed " << args.size() << " args (including program name)." << std::endl;
                 index=0;
                 for (auto &b:args){
-                    index++;
                     std::cout << "Arg #" << index ;
+                    index++;
                     if (index==1){std::cout<<  " (program name)";}
                     std::cout << ": " << b <<  std::endl;
 
