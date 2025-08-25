@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <unistd.h>
 #include <random>
+#include <cstdlib>
 
 namespace fs = std::filesystem;
 
@@ -34,6 +35,7 @@ int main() {
     auto print_prompt = []() { std::cout << "$ "; };
     std::string input;
     bool iner;
+    std::string argy;
     print_prompt();
     int index;
     std::string ex_dir;
@@ -76,11 +78,12 @@ int main() {
                 ex_dir=search(input);
             }
             if (ex_dir.size()>0){
-                while (input.find(" ")!=std::string::npos){
-                    args.push_back(input.substr(0,input.find(" ")));
-                    input=input.substr(input.find(" ")+1);
+                argy=input;
+                while (argy.find(" ")!=std::string::npos){
+                    args.push_back(argy.substr(0,argy.find(" ")));
+                    argy=agry.substr(argy.find(" ")+1);
                 }
-                args.push_back(input.substr(0,input.find(" ")));
+                args.push_back(argy.substr(0,argy.find(" ")));
                 std::cout << "Program was passed " << args.size() << " args (including program name)." << std::endl;
                 index=0;
                 for (auto &b:args){
@@ -88,9 +91,8 @@ int main() {
                     index++;
                     if (index==1){std::cout<<  " (program name)";}
                     std::cout << ": " << b <<  std::endl;
-
                 }
-                std::cout << "Program Signature: " << random() << std::endl;
+                system("./"+)
             }
             else{std::cout << input << ": command not found\n";}
         }
