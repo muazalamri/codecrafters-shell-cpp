@@ -92,7 +92,7 @@ int main() {
                     if (index==1){std::cout<<  " (program name)";}
                     std::cout << ": " << b <<  std::endl;
                 }
-                system(("."+ex_dir).c_str());
+                system((ex_dir).c_str());
             }
             else{std::cout << input << ": command not found\n";}
         }
