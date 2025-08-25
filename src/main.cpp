@@ -5,6 +5,7 @@
 #include <sstream>
 #include <filesystem>
 #include <unistd.h>
+#include <random>
 
 namespace fs = std::filesystem;
 
@@ -42,7 +43,7 @@ int main() {
         }
         if(input.length()<1){continue;}
         if (input.substr(0,4)=="echo"){
-        std::cout << input.substr(5) << std::endl;
+            std::cout << input.substr(5) << std::endl;
         }
 
         else if (input.substr(0,4)=="type"){
@@ -89,6 +90,7 @@ int main() {
                     std::cout << ": " << b <<  std::endl;
 
                 }
+                std::cout << "Program Signature: " << random() << std::endl;
             }
             else{std::cout << input << ": command not found\n";}
         }
