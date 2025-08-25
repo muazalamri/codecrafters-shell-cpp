@@ -29,17 +29,18 @@ std::string search(std::string ex_file){
 int main() {
     std::cout << std::unitbuf;
     std::cerr << std::unitbuf;
-
+    std::vector<std::string> args;
     auto print_prompt = []() { std::cout << "$ "; };
     std::string input;
     bool iner;
     print_prompt();
+    int index;
     std::string ex_dir;
     while (true) {
         if (!std::getline(std::cin, input)) {
             break;
         }
-
+        if(input.length()<1){continue;}
         if (input.substr(0,4)=="echo"){
         std::cout << input.substr(5) << std::endl;
         }
@@ -65,9 +66,31 @@ int main() {
         else if ((input == "exit")||(input=="exit 0")) {
             break;
         }
-
         else{
-            std::cout << input << ": command not found\n";
+            args.clear();
+            if (input.find(" ")!=std::string::npos){
+                ex_dir=search(input.substr(0,input.find(" ")));
+            }
+            else{
+                ex_dir=search(input);
+            }
+            if (ex_dir.size()>0){
+                while (input.find(" ")!=std::string::npos){
+                    args.push_back(input.substr(0,input.find(" ")));
+                    input=input.substr(input.find(" ")+1);
+                }
+                args.push_back(input.substr(0,input.find(" ")));
+                std::cout << "Program was passed " << args.size() << " args (including program name)." << std::endl;
+                index=0;
+                for (auto &b:args){
+                    index++;
+                    std::cout << "Arg #" << index ;
+                    if (index==1){std::cout<<  " (program name)";}
+                    std::cout << ": " << b <<  std::endl;
+
+                }
+            }
+            else{std::cout << input << ": command not found\n";}
         }
 
         print_prompt();
