@@ -72,15 +72,7 @@ void ex(std::string input){
                     argy=argy.substr(argy.find(" ")+1);
                 }
                 args.push_back(argy.substr(0,argy.find(" ")));
-                std::cout << "Program was passed " << args.size() << " args (including program name)." << std::endl;
-                index=0;
-                for (auto &b:args){
-                    std::cout << "Arg #" << index ;
-                    index++;
-                    if (index==1){std::cout<<  " (program name)";}
-                    std::cout << ": " << b <<  std::endl;
-                }
-                system((ex_dir).c_str());
+                system(input.c_str());
             }
         
             else{std::cout << input << ": command not found\n";}
