@@ -28,22 +28,13 @@ std::string search(std::string ex_file){
     return "";//not found
 }
 
-int main() {
-    std::cout << std::unitbuf;
-    std::cerr << std::unitbuf;
-    std::vector<std::string> args;
-    auto print_prompt = []() { std::cout << "$ "; };
-    std::string input;
+
+void ex(std::string input){
     bool iner;
+    std::vector<std::string> args;
     std::string argy;
-    print_prompt();
     int index;
     std::string ex_dir;
-    while (true) {
-        if (!std::getline(std::cin, input)) {
-            break;
-        }
-        if(input.length()<1){continue;}
         if (input.substr(0,4)=="echo"){
             std::cout << input.substr(5) << std::endl;
         }
@@ -66,9 +57,6 @@ int main() {
                if (!iner){std::cout << input.substr(5) <<" not found" << std::endl ;}
         }
 
-        else if ((input == "exit")||(input=="exit 0")) {
-            break;
-        }
         else{
             args.clear();
             if (input.find(" ")!=std::string::npos){
@@ -94,11 +82,22 @@ int main() {
                 }
                 system((ex_dir).c_str());
             }
+        
             else{std::cout << input << ": command not found\n";}
         }
-
+    }
+int main() {
+    std::cout << std::unitbuf;
+    std::cerr << std::unitbuf;
+    auto print_prompt = []() { std::cout << "$ "; };
+    std::string input;
+    print_prompt();
+    while (true) {
+        if (!std::getline(std::cin, input)) {break;}
+        if(input.length()<1){continue;}
+        if ((input == "exit")||(input=="exit 0")) {break;}
+        ex(input);
         print_prompt();
     }
-
     return 0;
 }
